@@ -233,10 +233,85 @@ body.calm *{animation:none!important;transition:none!important}
 .emo{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:4px}
 .emo button{font-size:23px;padding:4px 0;line-height:1.3}
 #pv{touch-action:none}
+
+/* ===== صفحة تصدير الفيديو ===== */
+#toasts{z-index:90}
+body.xp-open #toasts{top:calc(64px + env(safe-area-inset-top))}
+.bar>.tool.mk{color:var(--gold);border-color:var(--gold);background:var(--gold-soft);font-weight:700}
+#xpage{position:fixed;inset:0;z-index:60;display:none;flex-direction:column;color:var(--text);
+  background:radial-gradient(900px 420px at 88% -8%,var(--gold-soft),transparent 62%),radial-gradient(760px 420px at -8% 108%,var(--gold-soft),transparent 62%),#07080b}
+#xpage.on{display:flex;animation:xin .32s cubic-bezier(.2,.8,.2,1)}
+@keyframes xin{from{opacity:0;transform:translateY(26px) scale(.985)}}
+.xp-top{flex:none;display:flex;align-items:center;gap:12px;width:100%;max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 8px}
+.xp-top .iconbtn{border-radius:50%;background:rgba(255,255,255,.05)}
+.xp-ttl h3{margin:0;font-size:18px;letter-spacing:.2px}
+.xp-ttl small{color:var(--mute);font-size:12px}
+.xp-in{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;max-width:640px;margin:0 auto;padding:6px 14px 18px;overscroll-behavior:contain;display:flex;flex-direction:column;gap:12px}
+.xp-hero{position:relative;flex:none;border-radius:24px;padding:2px;background:linear-gradient(135deg,var(--gold),rgba(255,255,255,.06) 42%,var(--gold));box-shadow:0 22px 60px rgba(0,0,0,.6),0 0 46px var(--gold-soft)}
+.xp-frame{border-radius:22px;overflow:hidden;background:#000;display:grid;place-items:center;height:min(36vh,330px);height:min(36dvh,330px)}
+.xp-frame canvas{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
+.xp-badge{position:absolute;top:12px;inset-inline-start:12px;font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;background:rgba(0,0,0,.62);border:1px solid var(--gold);color:var(--gold);backdrop-filter:blur(6px)}
+.xp-name{display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.xp-name b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-name span{font-size:12px;color:var(--mute)}
+.xp-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.xp-tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 4px 9px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--line);text-align:center;min-width:0}
+.xp-tile .ic{width:18px;height:18px;color:var(--gold)}
+.xp-tile b{font-size:13px;direction:ltr;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.xp-tile small{font-size:10px;color:var(--mute)}
+.xp-card{border-radius:20px;padding:14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--line);backdrop-filter:blur(8px)}
+.xp-card h4{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}
+.xp-card h4 .ic{color:var(--gold);width:19px;height:19px}
+.xp-card .note{margin:10px 2px 0}
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.xp-grid label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--mute)}
+.xp-grid input{font-size:16px;text-align:center;direction:ltr}
+.xp-chips{display:flex;gap:6px;margin-top:6px}
+.xp-chips.wrap{flex-wrap:wrap;margin-top:0}
+.xp-chips button{flex:1;padding:6px 4px;font-size:12px;border-radius:20px;background:rgba(255,255,255,.04)}
+.xp-chips.wrap button{flex:none;padding:8px 14px;font-size:13px}
+.xp-chips button.on{border-color:var(--gold);color:var(--gold);background:var(--gold-soft)}
+.xp-chips .ic{width:16px;height:16px}
+.xp-bar{flex:none;width:100%;max-width:640px;margin:0 auto;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(180deg,transparent,rgba(7,8,11,.92) 22%);border-top:1px solid rgba(255,255,255,.05)}
+.xp-bar .pbar{margin-top:0}
+.xp-bar .msg{margin:8px 0}
+#vexp{height:52px;font-size:16px}
+#vshr{height:52px}
+.xp-done{display:none;flex:none;text-align:center;border-radius:22px;padding:18px 14px 14px;background:linear-gradient(180deg,var(--gold-soft),rgba(255,255,255,.02));border:1px solid var(--gold);box-shadow:0 0 34px var(--gold-soft)}
+.xp-done.on{display:block;animation:in .35s ease}
+.xp-done h4{margin:8px 0 2px;font-size:16px}
+.xp-done p{margin:2px 0;font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.xp-done .row{margin-top:12px}
+.xp-ring{width:58px;height:58px;margin:auto;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#151004;box-shadow:0 0 0 8px var(--gold-soft)}
+.xp-ring .ic{width:30px;height:30px;stroke-width:2.6}
+@media (max-width:420px){.xp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.xp-frame{height:min(30vh,300px);height:min(30dvh,300px)}}
+@media (max-height:620px){.xp-frame{height:150px}}
+@media (min-width:960px){.xp-frame{height:min(44vh,420px)}}
+
+/* مشغل الفيديو */
+#vplayer{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;gap:10px;background:rgba(4,5,8,.96);padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
+#vplayer.on{display:flex;animation:in .25s ease}
+.vp-top{flex:none;display:flex;align-items:center;gap:10px;max-width:900px;width:100%;margin:0 auto}
+.vp-top b{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vplayer video{flex:1;min-height:0;width:100%;max-width:900px;margin:0 auto;background:#000;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vp-acts{flex:none;max-width:900px;width:100%;margin:0 auto}
+
+/* مكتبتي: فلتر النوع + بطاقة الفيديو */
+#hkind{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:4px;margin-bottom:12px}
+#hkind button{flex:1;border:0;background:none;color:var(--mute);padding:9px 6px;font-size:13px;border-radius:14px}
+#hkind button .ic{width:17px;height:17px}
+#hkind button.on{background:var(--gold);color:#151004;font-weight:700}
+#hkind b{font-size:11px;font-weight:700;min-width:20px;padding:0 6px;border-radius:9px;background:rgba(127,127,127,.22)}
+.vthumb{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;margin-bottom:10px;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.vthumb img{width:100%;height:100%;object-fit:contain;display:block}
+.vthumb .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.55))}
+.vthumb .pl i{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.6);border:1.5px solid var(--gold);display:grid;place-items:center}
+.vthumb .pl .ic{fill:var(--gold);stroke:none;width:22px;height:22px}
+.vthumb em{position:absolute;top:8px;inset-inline-start:8px;font-style:normal;font-size:10px;font-weight:700;padding:2px 9px;border-radius:10px;background:rgba(0,0,0,.65);color:var(--gold)}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="s-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4"/></symbol><symbol id="s-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="s-gear" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="s-export" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></symbol><symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="s-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></symbol><symbol id="s-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol><symbol id="s-back" viewBox="0 0 24 24"><path d="M11 7l-6 5 6 5zM19 7l-6 5 6 5z"/></symbol><symbol id="s-fwd" viewBox="0 0 24 24"><path d="M13 7l6 5-6 5zM5 7l6 5-6 5z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></symbol><symbol id="s-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 8h4"/></symbol><symbol id="s-video" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></symbol><symbol id="s-merge" viewBox="0 0 24 24"><path d="M6 4v4c0 5 6 4 6 9v3M18 4v4c0 5-6 4-6 9"/></symbol><symbol id="s-library" viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3.5-1 3 13-3.5 1z"/></symbol><symbol id="s-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="s-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></symbol><symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="s-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol><symbol id="s-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="s-share" viewBox="0 0 24 24"><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4M18 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M18 16a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></symbol><symbol id="s-save" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol><symbol id="s-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol><symbol id="s-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol><symbol id="s-alert" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17.500v.5"/></symbol><symbol id="s-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></symbol><symbol id="s-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.1"/></symbol><symbol id="s-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol><symbol id="s-sparkle" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol><symbol id="s-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11"/></symbol><symbol id="s-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 12h16"/></symbol><symbol id="s-bass" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6M20 7a8 8 0 0 1 0 10"/></symbol><symbol id="s-echo" viewBox="0 0 24 24"><path d="M6 8a5 5 0 0 1 0 8M11 5a10 10 0 0 1 0 14M16 3a14 14 0 0 1 0 18"/></symbol><symbol id="s-eq" viewBox="0 0 24 24"><path d="M4 20v-6M4 10V4M12 20v-9M12 7V4M20 20v-4M20 12V4M2 14h4M10 7h4M18 16h4"/></symbol><symbol id="s-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol><symbol id="s-room" viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></symbol><symbol id="s-layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></symbol><symbol id="s-orbit" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5-9-2-9-5"/></symbol><symbol id="s-zap" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 9-12h-6z"/></symbol><symbol id="s-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M17 7l-6 6M5 20l2-8 5 5zM8 16l-2 4"/></symbol><symbol id="s-voice" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="s-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6"/></symbol><symbol id="s-mosque" viewBox="0 0 24 24"><path d="M4 20v-7c0-3 4-4 5-7 1 3 5 4 5 7v7zM18 20V8l1-3 1 3v12M3 20h18"/></symbol><symbol id="s-sea" viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol><symbol id="s-planet" viewBox="0 0 24 24"><path d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12M3 15c3 2 20-7 18-9"/></symbol><symbol id="s-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4"/></symbol><symbol id="s-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol><symbol id="s-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6zM8 17l-1 3M13 17l-1 3M18 17l-1 3"/></symbol><symbol id="s-mountain" viewBox="0 0 24 24"><path d="M3 19 10 6l4 7 2-3 5 9z"/></symbol><symbol id="s-phone" viewBox="0 0 24 24"><path d="M6 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4c-9 2-17-6-15-15z"/></symbol><symbol id="s-radio" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM6 9l11-5M8 14.500h.1M14 13h3M14 16h3"/></symbol><symbol id="s-bot" viewBox="0 0 24 24"><path d="M6 8h12v11H6zM12 8V4M9 12v1M15 12v1M9 16h6"/></symbol><symbol id="s-disc" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></symbol><symbol id="s-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="s-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="s-wave" viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4"/></symbol><symbol id="s-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="s-gear" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol><symbol id="s-export" viewBox="0 0 24 24"><path d="M12 4v11M8 8l4-4 4 4M5 14v6h14v-6"/></symbol><symbol id="s-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol><symbol id="s-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></symbol><symbol id="s-stop" viewBox="0 0 24 24"><path d="M7 7h10v10H7z"/></symbol><symbol id="s-back" viewBox="0 0 24 24"><path d="M11 7l-6 5 6 5zM19 7l-6 5 6 5z"/></symbol><symbol id="s-fwd" viewBox="0 0 24 24"><path d="M13 7l6 5-6 5zM5 7l6 5-6 5z"/></symbol><symbol id="s-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7M6 10v10h12V10"/></symbol><symbol id="s-sliders" viewBox="0 0 24 24"><path d="M5 4v16M12 4v16M19 4v16M3 9h4M10 15h4M17 8h4"/></symbol><symbol id="s-video" viewBox="0 0 24 24"><path d="M3 6h12v12H3zM15 10l6-3v10l-6-3"/></symbol><symbol id="s-merge" viewBox="0 0 24 24"><path d="M6 4v4c0 5 6 4 6 9v3M18 4v4c0 5-6 4-6 9"/></symbol><symbol id="s-library" viewBox="0 0 24 24"><path d="M4 5h4v14H4zM10 5h4v14h-4zM16 6l3.5-1 3 13-3.5 1z"/></symbol><symbol id="s-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol><symbol id="s-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol><symbol id="s-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5"/></symbol><symbol id="s-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="s-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol><symbol id="s-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol><symbol id="s-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol><symbol id="s-share" viewBox="0 0 24 24"><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4M18 3a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5M6 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5M18 16a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5"/></symbol><symbol id="s-save" viewBox="0 0 24 24"><path d="M12 4v11M8 11l4 4 4-4M5 20h14"/></symbol><symbol id="s-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/></symbol><symbol id="s-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol><symbol id="s-alert" viewBox="0 0 24 24"><path d="M12 4 2.500 20h19zM12 10v4M12 17.500v.5"/></symbol><symbol id="s-clock" viewBox="0 0 24 24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></symbol><symbol id="s-image" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.500 9h.1"/></symbol><symbol id="s-text" viewBox="0 0 24 24"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></symbol><symbol id="s-sparkle" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol><symbol id="s-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11"/></symbol><symbol id="s-film" viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14M16 5v14M4 12h16"/></symbol><symbol id="s-bass" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6M20 7a8 8 0 0 1 0 10"/></symbol><symbol id="s-echo" viewBox="0 0 24 24"><path d="M6 8a5 5 0 0 1 0 8M11 5a10 10 0 0 1 0 14M16 3a14 14 0 0 1 0 18"/></symbol><symbol id="s-eq" viewBox="0 0 24 24"><path d="M4 20v-6M4 10V4M12 20v-9M12 7V4M20 20v-4M20 12V4M2 14h4M10 7h4M18 16h4"/></symbol><symbol id="s-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 8v6l-4-2v-4z"/></symbol><symbol id="s-room" viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M9 20v-6h6v6"/></symbol><symbol id="s-layers" viewBox="0 0 24 24"><path d="M12 4l9 5-9 5-9-5zM3 14l9 5 9-5"/></symbol><symbol id="s-orbit" viewBox="0 0 24 24"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6M3 12c0-3 4-5 9-5s9 2 9 5-4 5-9 5-9-2-9-5"/></symbol><symbol id="s-zap" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 9-12h-6z"/></symbol><symbol id="s-broom" viewBox="0 0 24 24"><path d="M14 4l6 6M17 7l-6 6M5 20l2-8 5 5zM8 16l-2 4"/></symbol><symbol id="s-voice" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3M6 11a6 6 0 0 0 12 0M12 17v4"/></symbol><symbol id="s-volume" viewBox="0 0 24 24"><path d="M5 9v6h4l5 4V5L9 9zM17 9a4 4 0 0 1 0 6"/></symbol><symbol id="s-mosque" viewBox="0 0 24 24"><path d="M4 20v-7c0-3 4-4 5-7 1 3 5 4 5 7v7zM18 20V8l1-3 1 3v12M3 20h18"/></symbol><symbol id="s-sea" viewBox="0 0 24 24"><path d="M3 9c3-3 6 3 9 0s6 3 9 0M3 15c3-3 6 3 9 0s6 3 9 0"/></symbol><symbol id="s-planet" viewBox="0 0 24 24"><path d="M12 6a6 6 0 1 0 0 12 6 6 0 0 0 0-12M3 15c3 2 20-7 18-9"/></symbol><symbol id="s-tree" viewBox="0 0 24 24"><path d="M12 3 6 11h3l-4 6h14l-4-6h3zM12 17v4"/></symbol><symbol id="s-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h7"/></symbol><symbol id="s-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 0-8 6 6 0 0 1 11 2 3 3 0 0 1 0 6zM8 17l-1 3M13 17l-1 3M18 17l-1 3"/></symbol><symbol id="s-mountain" viewBox="0 0 24 24"><path d="M3 19 10 6l4 7 2-3 5 9z"/></symbol><symbol id="s-phone" viewBox="0 0 24 24"><path d="M6 4h4l2 5-3 2a11 11 0 0 0 5 5l2-3 5 2v4c-9 2-17-6-15-15z"/></symbol><symbol id="s-radio" viewBox="0 0 24 24"><path d="M4 9h16v11H4zM6 9l11-5M8 14.500h.1M14 13h3M14 16h3"/></symbol><symbol id="s-bot" viewBox="0 0 24 24"><path d="M6 8h12v11H6zM12 8V4M9 12v1M15 12v1M9 16h6"/></symbol><symbol id="s-disc" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/></symbol><symbol id="s-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11"/></symbol></svg>
 <div id="app">
 <header>
   <div id="appbar"><h1><svg class="ic " aria-hidden="true"><use href="#s-wave"/></svg><span>استوديو المؤثرات الصوتية</span></h1>
@@ -279,6 +354,11 @@ body.calm *{animation:none!important;transition:none!important}
     <div class="msg" id="mmsg">أضف ملفين على الأقل. بعد الدمج يمكنك إضافة المؤثرات ثم التصدير.</div></div>
 </section>
 <section class="tab" id="tab-his">
+  <div id="hkind" role="group" aria-label="تصفية المكتبة حسب النوع">
+    <button type="button" data-k="all" class="on"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg>الكل<b id="hk-all">0</b></button>
+    <button type="button" data-k="video"><svg class="ic" aria-hidden="true"><use href="#s-video"/></svg>فيديو<b id="hk-video">0</b></button>
+    <button type="button" data-k="audio"><svg class="ic" aria-hidden="true"><use href="#s-volume"/></svg>صوت<b id="hk-audio">0</b></button>
+  </div>
   <div class="msg" id="hmsg"></div><div id="hl"></div><audio id="hau" hidden></audio>
 </section>
 </main>
@@ -342,15 +422,64 @@ body.calm *{animation:none!important;transition:none!important}
 <section class="sheet" id="sh-v-txt" role="dialog" aria-label="العناوين والكتابة"><div class="sh-head"><h3>العناوين والكتابة</h3><button type="button" data-close aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div><div class="sh-body"><div id="v-txt"></div><button type="button" id="addTxt" class="wide"><svg class="ic " aria-hidden="true"><use href="#s-plus"/></svg>إضافة عنوان</button><p class="note">العنوان الأسفل في القائمة يُرسم فوق ما قبله.</p></div></section>
 <section class="sheet" id="sh-v-img" role="dialog" aria-label="الصور"><div class="sh-head"><h3>الصور</h3><button type="button" data-close aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div><div class="sh-body"><div id="v-img"></div><button type="button" id="addImg" class="wide"><svg class="ic " aria-hidden="true"><use href="#s-plus"/></svg>إضافة صورة</button><input type="file" id="ifile" accept="image/*" hidden>
       <label class="check"><input type="checkbox" id="imgTop">عرض الصور فوق العناوين</label></div></section>
-<section class="sheet" id="sh-v-make" role="dialog" aria-label="إنشاء الفيديو"><div class="sh-head"><h3>إنشاء الفيديو</h3><button type="button" data-close aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div><div class="sh-body">
-      <p class="note">الفيديو يستخدم الصوت الحالي بكل مؤثراته، مع إعدادات القص والتلاشي من لوحة التصدير.</p>
-      <button type="button" class="wide" data-sheet="export" style="margin-bottom:8px"><svg class="ic " aria-hidden="true"><use href="#s-sliders"/></svg>القص والتلاشي</button>
-      <div class="row"><button type="button" class="gold grow" id="vexp" disabled><svg class="ic " aria-hidden="true"><use href="#s-film"/></svg>إنشاء وحفظ الفيديو</button><button type="button" class="outline" id="vshr" disabled><svg class="ic " aria-hidden="true"><use href="#s-share"/></svg>مشاركة</button></div>
-      <button type="button" id="vcxl" class="wide danger" style="display:none;margin-top:8px"><svg class="ic " aria-hidden="true"><use href="#s-x"/></svg>إلغاء</button>
-      <div class="pbar off" id="vbar"><i></i></div><div class="msg" id="vmsg"></div></div></section>
 </div>
-<div id="dock"><div class="bar" data-for="home"><button type="button" class="tool" data-sheet="level" data-group="level"><svg class="ic" aria-hidden="true"><use href="#s-volume"/></svg><span>الصوت والسرعة</span></button><button type="button" class="tool" data-sheet="presets" ><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>مؤثرات جاهزة</span></button><button type="button" class="tool" data-sheet="echo" data-group="echo"><svg class="ic" aria-hidden="true"><use href="#s-echo"/></svg><span>الصدى</span></button><button type="button" class="tool" data-sheet="eq" data-group="eq"><svg class="ic" aria-hidden="true"><use href="#s-eq"/></svg><span>الترددات</span></button><button type="button" class="tool" data-sheet="clean" data-clean="noise"><svg class="ic" aria-hidden="true"><use href="#s-broom"/></svg><span>تنقية</span></button><button type="button" class="tool" data-sheet="clean" data-clean="iso"><svg class="ic" aria-hidden="true"><use href="#s-voice"/></svg><span>العزل</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-export"/></svg><span>التصدير</span></button><button type="button" class="tool" data-sheet="settings" ><svg class="ic" aria-hidden="true"><use href="#s-gear"/></svg><span>الإعدادات</span></button></div><div class="bar" data-for="audio"><button type="button" class="tool" data-sheet="presets" ><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>مؤثرات جاهزة</span></button><button type="button" class="tool" data-sheet="level" data-group="level"><svg class="ic" aria-hidden="true"><use href="#s-volume"/></svg><span>الصوت والسرعة</span></button><button type="button" class="tool" data-sheet="basic" data-group="basic"><svg class="ic" aria-hidden="true"><use href="#s-bass"/></svg><span>البيس والنغمة</span></button><button type="button" class="tool" data-sheet="echo" data-group="echo"><svg class="ic" aria-hidden="true"><use href="#s-echo"/></svg><span>الصدى</span></button><button type="button" class="tool" data-sheet="eq" data-group="eq"><svg class="ic" aria-hidden="true"><use href="#s-eq"/></svg><span>الترددات</span></button><button type="button" class="tool" data-sheet="filt" data-group="filt"><svg class="ic" aria-hidden="true"><use href="#s-filter"/></svg><span>الفلاتر</span></button><button type="button" class="tool" data-sheet="reverb" data-group="reverb"><svg class="ic" aria-hidden="true"><use href="#s-room"/></svg><span>ريفيرب</span></button><button type="button" class="tool" data-sheet="chorus" data-group="chorus"><svg class="ic" aria-hidden="true"><use href="#s-layers"/></svg><span>كورَس</span></button><button type="button" class="tool" data-sheet="8d" data-group="8d"><svg class="ic" aria-hidden="true"><use href="#s-orbit"/></svg><span>محيطي 8D</span></button><button type="button" class="tool" data-sheet="dist" data-group="dist"><svg class="ic" aria-hidden="true"><use href="#s-zap"/></svg><span>التشويه</span></button><button type="button" class="tool" data-sheet="clean" data-clean="noise"><svg class="ic" aria-hidden="true"><use href="#s-broom"/></svg><span>تنقية</span></button><button type="button" class="tool" data-sheet="clean" data-clean="iso"><svg class="ic" aria-hidden="true"><use href="#s-voice"/></svg><span>العزل</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-export"/></svg><span>التصدير</span></button></div><div class="bar" data-for="vid"><button type="button" class="tool" data-sheet="v-tpl"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg><span>القوالب</span></button><button type="button" class="tool" data-sheet="v-dim"><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>الأبعاد</span></button><button type="button" class="tool" data-sheet="v-tk"><svg class="ic" aria-hidden="true"><use href="#s-radio"/></svg><span>شريط الأخبار</span></button><button type="button" class="tool" data-sheet="v-stk"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg><span>ملصقات</span></button><button type="button" class="tool" data-sheet="v-look"><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg><span>سينمائي</span></button><button type="button" class="tool" data-sheet="v-intro"><svg class="ic" aria-hidden="true"><use href="#s-play"/></svg><span>المقدمة</span></button><button type="button" class="tool" data-sheet="v-lt"><svg class="ic" aria-hidden="true"><use href="#s-text"/></svg><span>لوحة الاسم</span></button><button type="button" class="tool" data-sheet="v-medal"><svg class="ic" aria-hidden="true"><use href="#s-disc"/></svg><span>الشعار</span></button><button type="button" class="tool" data-sheet="v-hud"><svg class="ic" aria-hidden="true"><use href="#s-clock"/></svg><span>الوقت والتوقيع</span></button><button type="button" class="tool" data-sheet="v-gen" ><svg class="ic" aria-hidden="true"><use href="#s-gear"/></svg><span>عام</span></button><button type="button" class="tool" data-sheet="v-bg" ><svg class="ic" aria-hidden="true"><use href="#s-image"/></svg><span>الخلفية</span></button><button type="button" class="tool" data-sheet="v-fx" ><svg class="ic" aria-hidden="true"><use href="#s-wind"/></svg><span>الحركة</span></button><button type="button" class="tool" data-sheet="v-led" ><svg class="ic" aria-hidden="true"><use href="#s-bulb"/></svg><span>إطار LED</span></button><button type="button" class="tool" data-sheet="v-txt" ><svg class="ic" aria-hidden="true"><use href="#s-text"/></svg><span>العناوين</span></button><button type="button" class="tool" data-sheet="v-img" ><svg class="ic" aria-hidden="true"><use href="#s-layers"/></svg><span>الصور</span></button><button type="button" class="tool" data-sheet="v-make" ><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg><span>إنشاء</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-sliders"/></svg><span>القص والتلاشي</span></button></div><div class="bar" data-for="merge"><button type="button" class="tool" id="madd"><svg class="ic" aria-hidden="true"><use href="#s-plus"/></svg><span>إضافة ملفات</span></button><button type="button" class="tool" data-sheet="mopts" ><svg class="ic" aria-hidden="true"><use href="#s-sliders"/></svg><span>طريقة الدمج والفاصل</span></button></div><div class="bar" data-for="his" id="hseg"><button type="button" data-f="all" class="tool on"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg><span>الكل</span></button><button type="button" data-f="saved" class="tool"><svg class="ic" aria-hidden="true"><use href="#s-save"/></svg><span>المحفوظة</span></button><button type="button" data-f="draft" class="tool"><svg class="ic" aria-hidden="true"><use href="#s-clock"/></svg><span>المؤقتة</span></button></div></div>
+<div id="dock"><div class="bar" data-for="home"><button type="button" class="tool" data-sheet="level" data-group="level"><svg class="ic" aria-hidden="true"><use href="#s-volume"/></svg><span>الصوت والسرعة</span></button><button type="button" class="tool" data-sheet="presets" ><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>مؤثرات جاهزة</span></button><button type="button" class="tool" data-sheet="echo" data-group="echo"><svg class="ic" aria-hidden="true"><use href="#s-echo"/></svg><span>الصدى</span></button><button type="button" class="tool" data-sheet="eq" data-group="eq"><svg class="ic" aria-hidden="true"><use href="#s-eq"/></svg><span>الترددات</span></button><button type="button" class="tool" data-sheet="clean" data-clean="noise"><svg class="ic" aria-hidden="true"><use href="#s-broom"/></svg><span>تنقية</span></button><button type="button" class="tool" data-sheet="clean" data-clean="iso"><svg class="ic" aria-hidden="true"><use href="#s-voice"/></svg><span>العزل</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-export"/></svg><span>التصدير</span></button><button type="button" class="tool" data-sheet="settings" ><svg class="ic" aria-hidden="true"><use href="#s-gear"/></svg><span>الإعدادات</span></button></div><div class="bar" data-for="audio"><button type="button" class="tool" data-sheet="presets" ><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>مؤثرات جاهزة</span></button><button type="button" class="tool" data-sheet="level" data-group="level"><svg class="ic" aria-hidden="true"><use href="#s-volume"/></svg><span>الصوت والسرعة</span></button><button type="button" class="tool" data-sheet="basic" data-group="basic"><svg class="ic" aria-hidden="true"><use href="#s-bass"/></svg><span>البيس والنغمة</span></button><button type="button" class="tool" data-sheet="echo" data-group="echo"><svg class="ic" aria-hidden="true"><use href="#s-echo"/></svg><span>الصدى</span></button><button type="button" class="tool" data-sheet="eq" data-group="eq"><svg class="ic" aria-hidden="true"><use href="#s-eq"/></svg><span>الترددات</span></button><button type="button" class="tool" data-sheet="filt" data-group="filt"><svg class="ic" aria-hidden="true"><use href="#s-filter"/></svg><span>الفلاتر</span></button><button type="button" class="tool" data-sheet="reverb" data-group="reverb"><svg class="ic" aria-hidden="true"><use href="#s-room"/></svg><span>ريفيرب</span></button><button type="button" class="tool" data-sheet="chorus" data-group="chorus"><svg class="ic" aria-hidden="true"><use href="#s-layers"/></svg><span>كورَس</span></button><button type="button" class="tool" data-sheet="8d" data-group="8d"><svg class="ic" aria-hidden="true"><use href="#s-orbit"/></svg><span>محيطي 8D</span></button><button type="button" class="tool" data-sheet="dist" data-group="dist"><svg class="ic" aria-hidden="true"><use href="#s-zap"/></svg><span>التشويه</span></button><button type="button" class="tool" data-sheet="clean" data-clean="noise"><svg class="ic" aria-hidden="true"><use href="#s-broom"/></svg><span>تنقية</span></button><button type="button" class="tool" data-sheet="clean" data-clean="iso"><svg class="ic" aria-hidden="true"><use href="#s-voice"/></svg><span>العزل</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-export"/></svg><span>التصدير</span></button></div><div class="bar" data-for="vid"><button type="button" class="tool" data-sheet="v-tpl"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg><span>القوالب</span></button><button type="button" class="tool" data-sheet="v-dim"><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><span>الأبعاد</span></button><button type="button" class="tool" data-sheet="v-tk"><svg class="ic" aria-hidden="true"><use href="#s-radio"/></svg><span>شريط الأخبار</span></button><button type="button" class="tool" data-sheet="v-stk"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg><span>ملصقات</span></button><button type="button" class="tool" data-sheet="v-look"><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg><span>سينمائي</span></button><button type="button" class="tool" data-sheet="v-intro"><svg class="ic" aria-hidden="true"><use href="#s-play"/></svg><span>المقدمة</span></button><button type="button" class="tool" data-sheet="v-lt"><svg class="ic" aria-hidden="true"><use href="#s-text"/></svg><span>لوحة الاسم</span></button><button type="button" class="tool" data-sheet="v-medal"><svg class="ic" aria-hidden="true"><use href="#s-disc"/></svg><span>الشعار</span></button><button type="button" class="tool" data-sheet="v-hud"><svg class="ic" aria-hidden="true"><use href="#s-clock"/></svg><span>الوقت والتوقيع</span></button><button type="button" class="tool" data-sheet="v-gen" ><svg class="ic" aria-hidden="true"><use href="#s-gear"/></svg><span>عام</span></button><button type="button" class="tool" data-sheet="v-bg" ><svg class="ic" aria-hidden="true"><use href="#s-image"/></svg><span>الخلفية</span></button><button type="button" class="tool" data-sheet="v-fx" ><svg class="ic" aria-hidden="true"><use href="#s-wind"/></svg><span>الحركة</span></button><button type="button" class="tool" data-sheet="v-led" ><svg class="ic" aria-hidden="true"><use href="#s-bulb"/></svg><span>إطار LED</span></button><button type="button" class="tool" data-sheet="v-txt" ><svg class="ic" aria-hidden="true"><use href="#s-text"/></svg><span>العناوين</span></button><button type="button" class="tool" data-sheet="v-img" ><svg class="ic" aria-hidden="true"><use href="#s-layers"/></svg><span>الصور</span></button><button type="button" class="tool" data-sheet="export" ><svg class="ic" aria-hidden="true"><use href="#s-sliders"/></svg><span>القص والتلاشي</span></button><button type="button" class="tool mk" id="openMake"><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg><span>إنشاء</span></button></div><div class="bar" data-for="merge"><button type="button" class="tool" id="madd"><svg class="ic" aria-hidden="true"><use href="#s-plus"/></svg><span>إضافة ملفات</span></button><button type="button" class="tool" data-sheet="mopts" ><svg class="ic" aria-hidden="true"><use href="#s-sliders"/></svg><span>طريقة الدمج والفاصل</span></button></div><div class="bar" data-for="his" id="hseg"><button type="button" data-f="all" class="tool on"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg><span>الكل</span></button><button type="button" data-f="saved" class="tool"><svg class="ic" aria-hidden="true"><use href="#s-save"/></svg><span>المحفوظة</span></button><button type="button" data-f="draft" class="tool"><svg class="ic" aria-hidden="true"><use href="#s-clock"/></svg><span>المؤقتة</span></button></div></div>
 <nav id="nav"></nav>
+</div>
+<div id="xpage" role="dialog" aria-modal="true" aria-label="تصدير الفيديو" aria-hidden="true">
+  <div class="xp-top">
+    <button type="button" class="iconbtn" id="xpBack" aria-label="رجوع"><svg class="ic" aria-hidden="true"><use href="#s-chev"/></svg></button>
+    <div class="xp-ttl"><h3>تصدير الفيديو</h3><small>راجع الإعدادات ثم أنشئ الفيديو</small></div>
+  </div>
+  <div class="xp-in">
+    <div class="xp-hero"><div class="xp-frame"><canvas id="xp-poster" width="640" height="360"></canvas></div><span class="xp-badge" id="xp-badge" dir="ltr">MP4</span></div>
+    <div class="xp-name"><b id="xp-name">—</b><span id="xp-sub">—</span></div>
+    <div class="xp-stats">
+      <div class="xp-tile"><svg class="ic" aria-hidden="true"><use href="#s-clock"/></svg><b id="xp-dur">—</b><small>المدة</small></div>
+      <div class="xp-tile"><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg><b id="xp-res">—</b><small>الأبعاد</small></div>
+      <div class="xp-tile"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg><b id="xp-q">—</b><small>الجودة</small></div>
+      <div class="xp-tile"><svg class="ic" aria-hidden="true"><use href="#s-save"/></svg><b id="xp-size">—</b><small>الحجم التقريبي</small></div>
+    </div>
+
+    <div class="xp-card">
+      <h4><svg class="ic" aria-hidden="true"><use href="#s-sliders"/></svg>القص والتلاشي</h4>
+      <div class="xp-grid">
+        <label>بداية القص (ث)<input type="number" id="xp-ts" value="0" min="0" step="0.1" inputmode="decimal"></label>
+        <label>نهاية القص (0 = للنهاية)<input type="number" id="xp-te" value="0" min="0" step="0.1" inputmode="decimal"></label>
+        <div class="xp-f"><label>تلاشي الدخول (ث)<input type="number" id="xp-fi" value="0" min="0" step="0.5" inputmode="decimal"></label>
+          <div class="xp-chips" data-for="xp-fi"><button type="button" data-v="0">بدون</button><button type="button" data-v="1">1ث</button><button type="button" data-v="2">2ث</button><button type="button" data-v="3">3ث</button></div></div>
+        <div class="xp-f"><label>تلاشي الخروج (ث)<input type="number" id="xp-fo" value="0" min="0" step="0.5" inputmode="decimal"></label>
+          <div class="xp-chips" data-for="xp-fo"><button type="button" data-v="0">بدون</button><button type="button" data-v="1">1ث</button><button type="button" data-v="2">2ث</button><button type="button" data-v="3">3ث</button></div></div>
+      </div>
+    </div>
+
+    <div class="xp-card">
+      <h4><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg>مظهر الفيديو</h4>
+      <div class="xp-chips wrap">
+        <button type="button" data-xp-sheet="v-dim"><svg class="ic" aria-hidden="true"><use href="#s-grid"/></svg>الأبعاد</button>
+        <button type="button" data-xp-sheet="v-gen"><svg class="ic" aria-hidden="true"><use href="#s-gear"/></svg>الجودة والإطارات</button>
+        <button type="button" data-xp-sheet="v-tpl"><svg class="ic" aria-hidden="true"><use href="#s-sparkle"/></svg>القوالب</button>
+      </div>
+      <p class="note">يُحفظ الفيديو تلقائياً في «مكتبتي» لتعود إليه في أي وقت.</p>
+    </div>
+
+    <div class="xp-done" id="xp-done">
+      <div class="xp-ring"><svg class="ic" aria-hidden="true"><use href="#s-check"/></svg></div>
+      <h4 id="xp-done-t">تم إنشاء الفيديو</h4>
+      <p id="xp-done-name" dir="auto"></p><p class="note" id="xp-done-sub"></p>
+      <div class="row"><button type="button" class="gold grow" id="xp-watch"><svg class="ic" aria-hidden="true"><use href="#s-play"/></svg>مشاهدة</button><button type="button" class="outline grow" id="xp-lib"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg>مكتبتي</button></div>
+    </div>
+  </div>
+  <div class="xp-bar">
+    <div class="pbar off" id="vbar"><i></i></div><div class="msg" id="vmsg"></div>
+    <div class="row"><button type="button" class="gold grow" id="vexp" disabled><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg>إنشاء وحفظ الفيديو</button><button type="button" class="outline" id="vshr" disabled><svg class="ic" aria-hidden="true"><use href="#s-share"/></svg>مشاركة</button></div>
+    <button type="button" id="vcxl" class="wide danger" style="display:none;margin-top:8px"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg>إلغاء</button>
+  </div>
+</div>
+<div id="vplayer" aria-hidden="true" role="dialog" aria-label="مشاهدة الفيديو">
+  <div class="vp-top"><b id="vp-name" dir="auto"></b><button type="button" class="iconbtn" id="vp-x" aria-label="إغلاق"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg></button></div>
+  <video id="vp-v" controls playsinline></video>
+  <div class="row vp-acts"><button type="button" class="gold grow" id="vp-dl"><svg class="ic" aria-hidden="true"><use href="#s-save"/></svg>تحميل</button><button type="button" class="outline grow" id="vp-sh"><svg class="ic" aria-hidden="true"><use href="#s-share"/></svg>مشاركة</button></div>
 </div>
 <div id="toasts" aria-live="polite"></div>
 <dialog id="dlg"><p id="dlg-text"></p><div class="row"><button type="button" class="gold grow" id="dlg-ok">تأكيد</button><button type="button" class="grow" id="dlg-no">إلغاء</button></div></dialog>
@@ -1560,11 +1689,24 @@ async function videoRealtime(mode,prog){
     nodes.an.getByteFrequencyData(pdd); fillSpec(sp,pdd); drawScene(g,W,H,(au.currentTime-ts)/P.speed,sp,false);
     prog((au.currentTime-ts)/(te-ts)); requestAnimationFrame(loop); })(); });
   au.pause(); rc.stop(); await done; chk();
-  await deliver(new Blob(ch,{type:'video/webm'}),curFile.name.replace(/\.[^.]+$/,'')+'-video.webm',mode,m);
+  await finishVideo(new Blob(ch,{type:'video/webm'}),curFile.name.replace(/\.[^.]+$/,'')+'-video.webm',mode,m);
+}
+let vSnap=null;
+function snapThumb(){   // صورة مصغرة من المعاينة تُحفظ مع الفيديو في المكتبة
+  try{ const w=320, h=Math.max(1,Math.round(pv.height*w/pv.width)), c=document.createElement('canvas'); c.width=w; c.height=h;
+    const g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,w,h); g.drawImage(pv,0,0,w,h); return c.toDataURL('image/jpeg',.72); }catch(_){ return ''; }
+}
+async function finishVideo(blob,name,mode,m){
+  const dur=VDUR, ext=/\.webm$/i.test(name)?'webm':'mp4', thumb=snapThumb();
+  await deliver(blob,name,mode,m);
+  let rec=null;
+  if(blob.size<500e6) rec=await addSaved(blob,name,ext,dur,vSnap||{},{media:'video',res:V.res,fps:+V.fps,thumb});
+  if(window.xpDone) window.xpDone(rec,blob,name);
+  if(rec) toast('ok','حُفظ الفيديو في مكتبتي'); else toast('warn','تعذّر حفظ نسخة في المكتبة (المساحة غير كافية أو الملف كبير جداً)');
 }
 async function doVideo(mode){
   if(!curFile) return;
-  introTest=0;
+  introTest=0; vSnap=editSnap(); if(window.xpReset) window.xpReset();
   const m=$('vmsg'); cancel=false; setExp(true); $('vcxl').style.display='';
   const prog=mkProg(m,$('vbar'),'جاري إنشاء الفيديو'); prog(0); const wl=await wake();
   try{
@@ -1608,7 +1750,7 @@ async function doVideo(mode){
       if(!vout.count||!aout.count) throw new Error('المشفّر لم ينتج بيانات');
       mux.finalize();
       const blob=new Blob([tg.get()],{type:'video/mp4'});
-      await deliver(blob,curFile.name.replace(/\.[^.]+$/,'')+'-video.mp4',mode,m);
+      await finishVideo(blob,curFile.name.replace(/\.[^.]+$/,'')+'-video.mp4',mode,m);
     }
   }catch(err){ if(err.message!=='done') m.textContent=ERR[err.message]||'❌ تعذّر إنشاء الفيديو'+(err.message&&err.message.length<80?' ('+err.message+')':''); }
   VDUR=0; $('vbar').classList.add('off'); $('vcxl').style.display='none'; setExp(false); try{ wl&&wl.release(); }catch(_){}
@@ -1631,9 +1773,10 @@ $('nav').onclick=e=>{ const b=e.target.closest('button'); if(b) go(b.dataset.t);
 
 // ===== السجل (IndexedDB) =====
 const dbp=new Promise((ok,no)=>{ const r=indexedDB.open('afx-studio',1); r.onupgradeneeded=()=>r.result.createObjectStore('h',{keyPath:'id'}); r.onsuccess=()=>ok(r.result); r.onerror=()=>no(r.error); });
-const tx=async(mode,f)=>{ const d=await dbp; return new Promise((ok,no)=>{ const t=d.transaction('h',mode), q=f(t.objectStore('h')); t.oncomplete=()=>ok(q&&q.result); t.onerror=()=>no(t.error); }); };
+const tx=async(mode,f)=>{ const d=await dbp; return new Promise((ok,no)=>{ const t=d.transaction('h',mode), q=f(t.objectStore('h')); t.oncomplete=()=>ok(q&&q.result); t.onerror=()=>no(t.error); t.onabort=()=>no(t.error); }); };
 const hPut=r=>tx('readwrite',s=>s.put(r)), hDel=id=>tx('readwrite',s=>s.delete(id)), hAll=()=>tx('readonly',s=>s.getAll());
-var dt, hf='all', hrec={};
+var dt, hf='all', hk='all', hrec={};
+const isVid=r=>!!r&&(r.media==='video'||/^(mp4|webm|mkv)$/i.test(r.ext||''));
 function scheduleDraft(){
   if(!curFile||window.uiPreview) return; clearTimeout(dt);
   dt=setTimeout(()=>{ if(window.uiPreview) return; hPut({id:'draft',kind:'draft',name:curFile.name,created:Date.now(),params:{...P},src:curFile,size:curFile.size,dur:isFinite(au.duration)?au.duration:0}).catch(()=>{}); },1500);
@@ -1645,10 +1788,10 @@ function editSnap(){
   const exp={norm:$('norm').checked}; EXPF.forEach(k=>exp[k]=$(k).value);
   return {src:curFile,srcName:curFile.name,params:{...P},exp};
 }
-function addSaved(blob,name,ext,dur,snap){
-  const rec={id:'s'+Date.now(),kind:'saved',name,ext,dur,size:blob.size,created:Date.now(),blob,...snap};
-  // إذا لم تكفِ مساحة التخزين نحفظ الناتج بدون الملف الأصلي
-  hPut(rec).catch(()=>{ delete rec.src; return hPut(rec); }).catch(()=>{});
+function addSaved(blob,name,ext,dur,snap,extra){
+  const rec={id:'s'+Date.now(),kind:'saved',name,ext,dur,size:blob.size,created:Date.now(),blob,...snap,...extra};
+  // إذا لم تكفِ مساحة التخزين نحفظ الناتج بدون الملف الأصلي. تعيد السجل عند النجاح أو null عند الفشل
+  return hPut(rec).then(()=>rec).catch(()=>{ delete rec.src; return hPut(rec).then(()=>rec); }).catch(()=>null);
 }
 function editSaved(r){
   const orig=!!r.src;   // العناصر القديمة لا تحتوي على الأصل
@@ -1659,7 +1802,7 @@ function editSaved(r){
   const exp=orig&&r.exp?r.exp:{ts:0,te:0,fi:0,fo:0,norm:false};
   EXPF.forEach(k=>{ if(exp[k]!==undefined) $(k).value=exp[k]; }); $('norm').checked=!!exp.norm;
   // الملف الناتج مؤثراته مدمجة فيه، فنبدأ من القيم الافتراضية حتى لا تتكرر
-  applyParams(orig?r.params:P0); go('fx');
+  applyParams(orig?r.params:P0); go(isVid(r)?'vid':'fx');
   if(!orig) toast('warn','هذا العنصر لا يحتوي على الصوت الأصلي. فُتح الملف المحفوظ نفسه ومؤثراته السابقة مدمجة فيه، لذلك بدأت المؤثرات من الوضع الافتراضي.');
 }
 const esc=x=>String(x).replace(/[<>&"]/g,'');
@@ -1670,19 +1813,30 @@ async function renderH(){
   let all=[]; try{ all=await hAll(); }catch(_){ $('hmsg').textContent='⚠️ السجل غير مدعوم في هذا المتصفح'; }
   $('hau').pause();
   all.sort((a,b)=>b.created-a.created); hrec={}; all.forEach(r=>hrec[r.id]=r);
-  const L=all.filter(r=>hf==='all'||r.kind===hf);
+  const nv=all.filter(isVid).length;
+  [['all',all.length],['video',nv],['audio',all.length-nv]].forEach(([k,n])=>{ const e=$('hk-'+k); if(e) e.textContent=n; });
+  document.querySelectorAll('#hkind button').forEach(x=>x.classList.toggle('on',x.dataset.k===hk));
+  const L=all.filter(r=>(hf==='all'||r.kind===hf)&&(hk==='all'||(hk==='video')===isVid(r)));
   $('hl').innerHTML=L.length?L.map(r=>{
-    const d=r.kind==='draft', ps=r.params||{}, pn=PRESETS[ps.preset]&&ps.preset!=='normal'?PRESETS[ps.preset][1]:'';
+    const vid=isVid(r), d=r.kind==='draft', ps=r.params||{}, pn=PRESETS[ps.preset]&&ps.preset!=='normal'?PRESETS[ps.preset][1]:'';
     const tags=[pn,ps.echo&&'صدى '+ps.echo+'%',ps.reverb&&'ريفيرب '+ps.reverb+'%',ps.chorus&&'كورَس '+ps.chorus+'%',ps.rot&&'8D'].filter(Boolean).map(x=>`<span class="tag">${x}</span>`).join('');
     const when=new Date(r.created).toLocaleString('ar',{dateStyle:'short',timeStyle:'short'});
     const bytes=r.size||(r.src&&r.src.size)||0, type=(d?(String(r.name).split('.').pop()):(r.ext||'')).slice(0,5).toUpperCase();
-    const info=[['النوع',esc(type)+(d?' · مسودة':'')],['المدة',r.dur?fmt(r.dur):'—'],['الحجم',bytes?(bytes/1048576).toFixed(1)+' MB':'—'],['التاريخ',when]].map(([k,v])=>`<div><dt>${k}:</dt><dd>${v}</dd></div>`).join('');
+    const rows=[['النوع',esc(type)+(d?' · مسودة':vid?' · فيديو':' · صوت')],['المدة',r.dur?fmt(r.dur):'—'],['الحجم',bytes?(bytes/1048576).toFixed(1)+' MB':'—']];
+    if(vid&&r.res) rows.push(['الأبعاد',esc(r.res).replace('x','×')]);
+    rows.push(['التاريخ',when]);
+    const info=rows.map(([k,v])=>`<div><dt>${k}:</dt><dd>${v}</dd></div>`).join('');
     const btn=(a,i,t,c='')=>`<button type="button" class="${c}" data-a="${a}" data-id="${r.id}">${hic(i)}<span>${t}</span></button>`;
-    return `<div class="card hc" style="${d?'border:1px dashed var(--gold)':''}"><div class="nm">${esc(r.name)}</div><dl>${info}</dl>
-    ${tags?`<div class="vals">${tags}</div>`:''}<div class="hacts">${btn('play','play','تشغيل')}${btn('edit','edit','متابعة التحرير','outline')}${btn('share','share','مشاركة')}${btn('del','trash','حذف','danger')}</div>
-    ${d?'':`<button type="button" class="wide" style="margin-top:6px;font-size:12px" data-a="restore" data-id="${r.id}">${hic('sliders')}استعادة الإعدادات على الملف الحالي</button>`}</div>`;
-  }).join(''):`<div class="empty">${hic('library')}لا توجد عناصر بعد.<br>ستظهر هنا الملفات التي تحفظها والمسودات التلقائية.</div>`;
+    const thumb=vid?`<button type="button" class="vthumb" data-a="play" data-id="${r.id}" aria-label="تشغيل الفيديو">${r.thumb?`<img src="${r.thumb}" alt="">`:''}<span class="pl"><i>${hic('play')}</i></span><em>فيديو</em></button>`:'';
+    const acts=vid?btn('play','play','مشاهدة')+btn('dl','save','تحميل')+btn('share','share','مشاركة')+btn('del','trash','حذف','danger')
+                  :btn('play','play','تشغيل')+btn('edit','edit','متابعة التحرير','outline')+btn('share','share','مشاركة')+btn('del','trash','حذف','danger');
+    const extra=vid?(r.src?`<button type="button" class="wide" style="margin-top:6px;font-size:12px" data-a="edit" data-id="${r.id}">${hic('edit')}متابعة التحرير (الصوت والمؤثرات)</button>`:'')
+                   :(d?'':`<button type="button" class="wide" style="margin-top:6px;font-size:12px" data-a="restore" data-id="${r.id}">${hic('sliders')}استعادة الإعدادات على الملف الحالي</button>`);
+    return `<div class="card hc" style="${d?'border:1px dashed var(--gold)':''}">${thumb}<div class="nm">${esc(r.name)}</div><dl>${info}</dl>
+    ${tags?`<div class="vals">${tags}</div>`:''}<div class="hacts">${acts}</div>${extra}</div>`;
+  }).join(''):`<div class="empty">${hic(hk==='video'?'video':hk==='audio'?'volume':'library')}${hk==='video'?'لا توجد فيديوهات محفوظة بعد.<br>الفيديوهات التي تنشئها تُحفظ هنا تلقائياً.':hk==='audio'?'لا توجد ملفات صوتية محفوظة بعد.<br>ستظهر هنا الملفات التي تحفظها والمسودات التلقائية.':'لا توجد عناصر بعد.<br>ستظهر هنا الملفات والفيديوهات التي تحفظها والمسودات التلقائية.'}</div>`;
 }
+$('hkind').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; hk=b.dataset.k; renderH(); };
 $('hseg').onclick=e=>{ const b=e.target.closest('button'); if(!b) return; hf=b.dataset.f; document.querySelectorAll('#hseg button').forEach(x=>x.classList.toggle('on',x===b)); renderH(); };
 function applyParams(ps){
   Object.assign(P,P0,ps); $('vol').value=P.vol; $('vv').textContent=P.vol; $('spd').value=P.speed; $('sv').textContent=(+P.speed).toFixed(2)+'x'; au.playbackRate=P.speed; init(); refresh();
@@ -1693,11 +1847,12 @@ $('hl').onclick=async e=>{
   const media=r.blob||r.src;
   const label=(btn,play)=>{ btn.querySelector('span').textContent=play?'تشغيل':'إيقاف'; btn.querySelector('use').setAttribute('href',play?'#s-play':'#s-pause'); };
   if(a==='del'){ if(!await uiConfirm('حذف «'+r.name+'» نهائياً من المكتبة؟','حذف')) return; if(r.id==='draft') clearTimeout(dt); await hDel(r.id); await renderH(); m.textContent='✅ تم الحذف'; }
-  else if(a==='play'){ const h=$('hau');
+  else if(a==='play'){ if(isVid(r)){ openViewer(r); return; } const h=$('hau');
     if(h.dataset.id===r.id&&!h.paused){ h.pause(); return; }
     h.pause(); au.pause(); document.querySelectorAll('#hl [data-a=play]').forEach(x=>label(x,true));
     h.src=URL.createObjectURL(media); h.dataset.id=r.id; h.onpause=h.onended=()=>{ if(h.paused) label(b,true); };
     h.play().then(()=>label(b,false)).catch(()=>{ m.textContent='❌ تعذّر تشغيل الملف'; }); }
+  else if(a==='dl'){ vidDl(r); m.textContent='✅ بدأ التحميل'; }
   else if(a==='share'){ const f=new File([media],r.name,{type:media.type});
     if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f]}); }catch(_){} } else m.textContent='⚠️ المشاركة غير مدعومة في هذا المتصفح'; }
   else if(a==='edit'&&r.kind!=='draft') editSaved(r);
@@ -2025,7 +2180,6 @@ $('sh-clean').addEventListener('input',plan); $('sh-clean').addEventListener('ch
 $('cl-cxl').onclick=()=>{ cancel=true; };
 
 // ----- استوديو الفيديو وخيارات الدمج -----
-$('pvplay').addEventListener('click',()=>{ if(!curFile) openSheet('v-make'); });
 $('imgTop').onchange=e=>{ V.imgTop=e.target.checked; };
 const mergeNote=()=>{ $('mopts').textContent='طريقة الدمج: '+($('mmode').value==='seq'?'تتابع':'تراكب')+' · الفاصل: '+(+$('mgap').value||0)+' ث'; };
 ['mmode','mgap'].forEach(i=>$(i).addEventListener('input',mergeNote)); mergeNote();
@@ -2266,6 +2420,95 @@ document.querySelector('#dock [data-sheet="v-stk"]').addEventListener('click',()
   pv.addEventListener('pointerup',end); pv.addEventListener('pointercancel',end);
 })();
 buildTicker();
+</script>
+<script>
+// ===== صفحة تصدير الفيديو + مشغل الفيديو =====
+(()=>{
+const xp=$('xpage'), vp=$('vplayer'), poster=$('xp-poster'), pg2=poster.getContext('2d');
+const MAP={'xp-ts':'ts','xp-te':'te','xp-fi':'fi','xp-fo':'fo'};
+const QN={eco:'اقتصادية',high:'عالية',ultra:'عالية جداً'};
+const mb=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':(n/1048576).toFixed(1)+' MB';
+let raf=0, last=null, vurl=null, vcur=null;
+
+function pull(){ for(const [a,b] of Object.entries(MAP)) $(a).value=$(b).value; chips(); }
+function chips(){ xp.querySelectorAll('.xp-chips[data-for]').forEach(g=>{ const v=+$(g.dataset.for).value||0; g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v)); }); }
+function stats(){
+  const [W,H]=V.res.split('x').map(Number), dur=au.duration||0, ts=Math.max(0,+$('ts').value||0), te=(+$('te').value>ts)?Math.min(+$('te').value,dur):dur;
+  const D=Math.max(0,(te-ts)/P.speed), br=vbr(W,H,+V.fps,V.q)+192000;
+  $('xp-dur').textContent=dur?fmt(D):'—'; $('xp-res').textContent=W+'×'+H; $('xp-q').textContent=QN[V.q]||V.q;
+  $('xp-size').textContent=dur?'≈ '+mb(br*D/8):'—';
+  $('xp-badge').textContent=((window.VideoEncoder&&window.AudioEncoder)?'MP4':'WEBM')+' · '+V.fps+' fps';
+  $('xp-name').textContent=curFile?curFile.name.replace(/\.[^.]+$/,''):'—';
+  $('xp-sub').textContent=curFile?'الصوت الحالي بكل مؤثراته · '+V.res.replace('x','×'):'اختر ملفاً صوتياً أولاً';
+}
+function loop(){
+  if(!xp.classList.contains('on')) return;
+  if(poster.width!==pv.width||poster.height!==pv.height){ poster.width=pv.width; poster.height=pv.height; }
+  try{ pg2.drawImage(pv,0,0); }catch(_){}
+  raf=requestAnimationFrame(loop);
+}
+function openMake(){
+  if(!curFile){ toast('warn','اختر ملفاً صوتياً أولاً'); return; }
+  if(window.closeSheet) closeSheet();
+  pull(); stats();
+  xp.classList.add('on'); xp.setAttribute('aria-hidden','false'); document.body.classList.add('xp-open');
+  cancelAnimationFrame(raf); loop();
+  try{ history.pushState({xp:1},''); }catch(_){}
+  $('xp-ts').focus({preventScroll:true}); $('xp-ts').blur();
+}
+function closeMake(fromPop){
+  xp.classList.remove('on'); xp.setAttribute('aria-hidden','true'); document.body.classList.remove('xp-open'); cancelAnimationFrame(raf);
+  if(!fromPop&&history.state&&history.state.xp){ try{ history.back(); }catch(_){} }
+}
+window.openMake=openMake; window.closeMake=closeMake;
+$('openMake').onclick=openMake;
+$('xpBack').onclick=()=>closeMake();
+addEventListener('popstate',()=>{ if(xp.classList.contains('on')) closeMake(true); });
+
+// مزامنة حقول القص والتلاشي مع لوحة التصدير الأصلية (التي يقرأ منها المحرك)
+for(const [a,b] of Object.entries(MAP)) $(a).addEventListener('input',()=>{ $(b).value=$(a).value; $(b).dispatchEvent(new Event('input',{bubbles:true})); stats(); chips(); });
+xp.addEventListener('click',e=>{
+  const c=e.target.closest('.xp-chips[data-for] button');
+  if(c){ const id=c.parentElement.dataset.for; $(id).value=c.dataset.v; $(id).dispatchEvent(new Event('input',{bubbles:true})); return; }
+  const s=e.target.closest('[data-xp-sheet]');
+  if(s){ closeMake(); openSheet(s.dataset.xpSheet); }
+});
+
+// نتيجة الإنشاء
+window.xpReset=()=>{ $('xp-done').classList.remove('on'); last=null; };
+window.xpDone=(rec,blob,name)=>{
+  last={blob,name,rec};
+  $('xp-done-t').textContent=rec?'تم إنشاء الفيديو وحفظه في مكتبتي':'تم إنشاء الفيديو';
+  $('xp-done-name').textContent=name;
+  $('xp-done-sub').textContent=rec?'يمكنك الرجوع إليه وتشغيله أو مشاركته في أي وقت من «مكتبتي».':'لم تُحفظ نسخة في المكتبة، لكن الملف نُزّل أو شُورك.';
+  $('xp-lib').style.display=rec?'':'none';
+  const d=$('xp-done'); d.classList.add('on');
+  if(xp.classList.contains('on')) setTimeout(()=>d.scrollIntoView({behavior:'smooth',block:'center'}),80);
+};
+$('xp-watch').onclick=()=>{ if(last) openViewer({blob:last.blob,name:last.name}); };
+$('xp-lib').onclick=()=>{ closeMake(); go('his'); };
+
+// مشغل الفيديو
+function dl(r){ const u=URL.createObjectURL(r.blob), a=document.createElement('a'); a.href=u; a.download=r.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),120000); }
+async function share(r){
+  const f=new File([r.blob],r.name,{type:r.blob.type||'video/mp4'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){ try{ await navigator.share({files:[f]}); }catch(_){} } else toast('warn','المشاركة غير مدعومة في هذا المتصفح، استخدم التحميل');
+}
+function closeViewer(){
+  const v=$('vp-v'); try{ v.pause(); }catch(_){} v.removeAttribute('src'); v.load();
+  if(vurl){ URL.revokeObjectURL(vurl); vurl=null; } vp.classList.remove('on'); vp.setAttribute('aria-hidden','true'); vcur=null;
+}
+window.openViewer=r=>{
+  if(!r||!r.blob) return toast('err','تعذّر فتح الفيديو');
+  try{ $('hau').pause(); au.pause(); }catch(_){}
+  closeViewer(); vcur=r; vurl=URL.createObjectURL(r.blob);
+  const v=$('vp-v'); v.src=vurl; $('vp-name').textContent=r.name; vp.classList.add('on'); vp.setAttribute('aria-hidden','false');
+  v.play().catch(()=>{});
+};
+window.vidDl=dl;
+$('vp-x').onclick=closeViewer; $('vp-dl').onclick=()=>vcur&&dl(vcur); $('vp-sh').onclick=()=>vcur&&share(vcur);
+addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(vp.classList.contains('on')) closeViewer(); else if(xp.classList.contains('on')) closeMake(); });
+})();
 </script>
 </body>
 </html>
