@@ -288,6 +288,18 @@ body.xp-open #toasts{top:calc(64px + env(safe-area-inset-top))}
 @media (max-height:620px){.xp-frame{height:150px}}
 @media (min-width:960px){.xp-frame{height:min(44vh,420px)}}
 
+/* وضع الإنشاء: شاشة كاملة بلا أي شيء آخر */
+#xp-busy{display:none;text-align:center}
+#xp-pct{font-size:64px;font-weight:900;color:var(--gold);direction:ltr;line-height:1.1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+#xp-busy h4{margin:0 0 6px;font-size:18px}
+#xp-busy p{margin:0;font-size:13px;color:var(--mute);line-height:1.8}
+#xpage.busy .xp-top,#xpage.busy .xp-in{display:none}
+#xpage.busy .xp-bar{flex:1;max-width:520px;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:24px 20px;background:none;border-top:0}
+#xpage.busy #xp-busy{display:block}
+#xpage.busy .xp-bar>.row{display:none}
+#xpage.busy .pbar{height:14px}
+#xpage.busy #vcxl{margin-top:8px!important}
+
 /* مشغل الفيديو */
 #vplayer{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;gap:10px;background:rgba(4,5,8,.96);padding:calc(10px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));backdrop-filter:blur(10px)}
 #vplayer.on{display:flex;animation:in .25s ease}
@@ -467,10 +479,11 @@ body.xp-open #toasts{top:calc(64px + env(safe-area-inset-top))}
       <div class="xp-ring"><svg class="ic" aria-hidden="true"><use href="#s-check"/></svg></div>
       <h4 id="xp-done-t">تم إنشاء الفيديو</h4>
       <p id="xp-done-name" dir="auto"></p><p class="note" id="xp-done-sub"></p>
-      <div class="row"><button type="button" class="gold grow" id="xp-watch"><svg class="ic" aria-hidden="true"><use href="#s-play"/></svg>مشاهدة</button><button type="button" class="outline grow" id="xp-lib"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg>مكتبتي</button></div>
+      <div class="row"><button type="button" class="gold grow" id="xp-watch"><svg class="ic" aria-hidden="true"><use href="#s-play"/></svg>مشاهدة</button><button type="button" class="outline grow" id="xp-lib"><svg class="ic" aria-hidden="true"><use href="#s-library"/></svg>مكتبتي</button><button type="button" class="outline grow" id="xp-share"><svg class="ic" aria-hidden="true"><use href="#s-share"/></svg>مشاركة</button></div>
     </div>
   </div>
   <div class="xp-bar">
+    <div id="xp-busy"><div class="xp-ring"><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg></div><div id="xp-pct">0%</div><h4>جاري إنشاء الفيديو</h4><p>أبقِ الشاشة مفتوحة ولا تغلق التطبيق حتى ينتهي الحفظ.</p></div>
     <div class="pbar off" id="vbar"><i></i></div><div class="msg" id="vmsg"></div>
     <div class="row"><button type="button" class="gold grow" id="vexp" disabled><svg class="ic" aria-hidden="true"><use href="#s-film"/></svg>إنشاء وحفظ الفيديو</button><button type="button" class="outline" id="vshr" disabled><svg class="ic" aria-hidden="true"><use href="#s-share"/></svg>مشاركة</button></div>
     <button type="button" id="vcxl" class="wide danger" style="display:none;margin-top:8px"><svg class="ic" aria-hidden="true"><use href="#s-x"/></svg>إلغاء</button>
@@ -731,7 +744,7 @@ $('mbtn').onclick=async()=>{
 // ===== المحلل والمؤثرات الإضافية =====
 function draw(){
   const cv=$('viz'), g=cv.getContext('2d'), d=new Uint8Array(nodes.an.frequencyBinCount);
-  (function f(){ requestAnimationFrame(f); if(!cv.clientWidth) return;
+  (function f(){ requestAnimationFrame(f); if(window.XBUSY||!cv.clientWidth) return;
     const W=Math.round(cv.clientWidth*(devicePixelRatio||1)), H=Math.round(cv.clientHeight*(devicePixelRatio||1)); if(cv.width!==W||cv.height!==H){ cv.width=W; cv.height=H; }
     nodes.an.getByteFrequencyData(d); g.clearRect(0,0,W,H);
     const w=W/d.length; g.fillStyle=window.vizColor||'#d4af37';
@@ -767,7 +780,7 @@ let cancel=false; const chk=()=>{ if(cancel) throw new Error('cancel'); };
 function mkProg(msg,bar,label){
   const t0=Date.now(); bar.classList.remove('off');
   return f=>{ f=Math.min(1,Math.max(0,f)); const p=Math.max(1,Math.floor(f*100));
-    bar.firstElementChild.style.width=p+'%';
+    bar.firstElementChild.style.width=p+'%'; if(bar.id==='vbar'){ const e=$('xp-pct'); if(e) e.textContent=p+'%'; }
     const el=(Date.now()-t0)/1000, eta=f>0.03?Math.round(el/f-el):0;
     msg.textContent='⏳ '+label+' '+p+'%'+(eta?' — المتبقي ≈ '+fmt(eta):''); };
 }
@@ -1646,7 +1659,7 @@ function sizePv(){ const [W,H]=V.res.split('x').map(Number); const k=Math.min(64
 $('pvplay').onclick=()=>{ if(!curFile){ $('vmsg').textContent='اختر ملفاً صوتياً أولاً'; return; } $('play').click(); };
 (function pvLoop(){
   requestAnimationFrame(pvLoop);
-  if(!$('tab-vid').classList.contains('on')) return;
+  if(window.XBUSY||!$('tab-vid').classList.contains('on')) return;
   const playing=nodes&&!au.paused&&curFile;
   let t;
   if(playing){ t=Math.max(0,(au.currentTime-(+$('ts').value||0))/P.speed); nodes.an.getByteFrequencyData(pd); fillSpec(pspec,pd); }
@@ -1691,13 +1704,14 @@ async function videoRealtime(mode,prog){
   au.pause(); rc.stop(); await done; chk();
   await finishVideo(new Blob(ch,{type:'video/webm'}),curFile.name.replace(/\.[^.]+$/,'')+'-video.webm',mode,m);
 }
-let vSnap=null;
+let vSnap=null, vSig0='', lastVid=null;
 function snapThumb(){   // صورة مصغرة من المعاينة تُحفظ مع الفيديو في المكتبة
   try{ const w=320, h=Math.max(1,Math.round(pv.height*w/pv.width)), c=document.createElement('canvas'); c.width=w; c.height=h;
     const g=c.getContext('2d'); g.fillStyle='#000'; g.fillRect(0,0,w,h); g.drawImage(pv,0,0,w,h); return c.toDataURL('image/jpeg',.72); }catch(_){ return ''; }
 }
 async function finishVideo(blob,name,mode,m){
   const dur=VDUR, ext=/\.webm$/i.test(name)?'webm':'mp4', thumb=snapThumb();
+  lastVid={blob,name,sig:vSig0};   // نسخة جاهزة للمشاركة أو إعادة الحفظ بلا إعادة إنشاء
   await deliver(blob,name,mode,m);
   let rec=null;
   if(blob.size<500e6) rec=await addSaved(blob,name,ext,dur,vSnap||{},{media:'video',res:V.res,fps:+V.fps,thumb});
@@ -1706,7 +1720,13 @@ async function finishVideo(blob,name,mode,m){
 }
 async function doVideo(mode){
   if(!curFile) return;
-  introTest=0; vSnap=editSnap(); if(window.xpReset) window.xpReset();
+  introTest=0; vSnap=editSnap(); vSig0=vsig(); if(window.xpReset) window.xpReset();
+  // إيقاف كل ما يعمل في الخلفية وفتح شاشة الإنشاء الكاملة
+  try{ au.pause(); $('hau').pause(); }catch(_){}
+  window.XBUSY=true;
+  if(!$('xpage').classList.contains('on')&&window.openMake) openMake();
+  $('xpage').classList.add('busy'); $('xp-pct').textContent='0%';
+  try{ if(ctx&&ctx.state==='running') await ctx.suspend(); }catch(_){}
   const m=$('vmsg'); cancel=false; setExp(true); $('vcxl').style.display='';
   const prog=mkProg(m,$('vbar'),'جاري إنشاء الفيديو'); prog(0); const wl=await wake();
   try{
@@ -1725,7 +1745,9 @@ async function doVideo(mode){
       const vout=avcOutput(mux,W,H,fps,vc.codec,e=>{err=err||e}), aout=aacOutput(mux,o.sr,e=>{err=err||e});
       const venc=new VideoEncoder({output:vout,error:e=>{err=e}}); venc.configure(vc);
       const aenc=new AudioEncoder({output:aout,error:e=>{err=e}}); aenc.configure(ac);
-      const feed=audioFeeder(aenc,o.sr), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d');
+      const feed=audioFeeder(aenc,o.sr), cv=document.createElement('canvas'); cv.width=W; cv.height=H; const g=cv.getContext('2d',{alpha:false});
+      const qmax=Math.max(6,Math.min(24,Math.floor(1e8/(W*H*4))));   // طابور أكبر = المشفّر لا ينتظر
+      const waitDq=()=>new Promise(r=>{ const f=()=>{ venc.removeEventListener('dequeue',f); r(); }; venc.addEventListener('dequeue',f); setTimeout(f,30); });
       let fn=0; const sm=new Float32Array(48);
       await runAudio(buf,o,async(L,R,k,pp)=>{
         const sr=o.sr, base=k*CH*sr;
@@ -1739,7 +1761,7 @@ async function doVideo(mode){
             drawScene(g,W,H,t,sm,false);
             const fr=new VideoFrame(cv,{timestamp:Math.round(fn*1e6/fps)});
             venc.encode(fr,{keyFrame:fn%(fps*2)===0}); fr.close(); fn++;
-            while(venc.encodeQueueSize>8) await new Promise(r=>setTimeout(r,2));
+            while(venc.encodeQueueSize>qmax) await waitDq();
           }
           pp(e/L.length); await tick();
         }
@@ -1753,10 +1775,20 @@ async function doVideo(mode){
       await finishVideo(blob,curFile.name.replace(/\.[^.]+$/,'')+'-video.mp4',mode,m);
     }
   }catch(err){ if(err.message!=='done') m.textContent=ERR[err.message]||'❌ تعذّر إنشاء الفيديو'+(err.message&&err.message.length<80?' ('+err.message+')':''); }
-  VDUR=0; $('vbar').classList.add('off'); $('vcxl').style.display='none'; setExp(false); try{ wl&&wl.release(); }catch(_){}
+  VDUR=0; window.XBUSY=false; $('xpage').classList.remove('busy'); $('vbar').classList.add('off'); $('vcxl').style.display='none'; setExp(false); try{ wl&&wl.release(); }catch(_){}
 }
-$('vexp').onclick=()=>doVideo('save');
-$('vshr').onclick=()=>doVideo('share');
+// توقيع الإعدادات: إن لم يتغير شيء نستخدم الفيديو المصنوع سابقاً بدل إعادة إنشائه
+function vsig(){
+  const rp=(k,v)=>(k==='img'||k==='_box'||k==='_sync'||k==='bgImg'||k==='medalImg')?undefined:v;
+  return JSON.stringify([V,P,['ts','te','fi','fo','norm'].map(k=>$(k).type==='checkbox'?$(k).checked:$(k).value),
+    curFile&&[curFile.name,curFile.size,curFile.lastModified],V.imgs.map(i=>i.img&&i.img.src),V.bgImg&&V.bgImg.src,V.medalImg&&V.medalImg.src],rp);
+}
+async function vidAction(mode){
+  if(lastVid&&lastVid.sig===vsig()){ await deliver(lastVid.blob,lastVid.name,mode,$('vmsg')); return; }
+  doVideo(mode);
+}
+$('vexp').onclick=()=>vidAction('save');
+$('vshr').onclick=()=>vidAction('share');
 
 // ===== التبويبات =====
 const TABS=[['home','الرئيسية','home'],['audio','الصوت','sliders'],['vid','الفيديو','video'],['merge','الدمج','merge'],['his','مكتبتي','library']];
@@ -2443,6 +2475,7 @@ function stats(){
 }
 function loop(){
   if(!xp.classList.contains('on')) return;
+  if(window.XBUSY){ raf=setTimeout(loop,400); return; }
   if(poster.width!==pv.width||poster.height!==pv.height){ poster.width=pv.width; poster.height=pv.height; }
   try{ pg2.drawImage(pv,0,0); }catch(_){}
   raf=requestAnimationFrame(loop);
@@ -2463,7 +2496,9 @@ function closeMake(fromPop){
 window.openMake=openMake; window.closeMake=closeMake;
 $('openMake').onclick=openMake;
 $('xpBack').onclick=()=>closeMake();
-addEventListener('popstate',()=>{ if(xp.classList.contains('on')) closeMake(true); });
+addEventListener('popstate',()=>{
+  if(xp.classList.contains('busy')){ try{ history.pushState({xp:1},''); }catch(_){} return; }   // لا خروج أثناء الإنشاء
+  if(xp.classList.contains('on')) closeMake(true); });
 
 // مزامنة حقول القص والتلاشي مع لوحة التصدير الأصلية (التي يقرأ منها المحرك)
 for(const [a,b] of Object.entries(MAP)) $(a).addEventListener('input',()=>{ $(b).value=$(a).value; $(b).dispatchEvent(new Event('input',{bubbles:true})); stats(); chips(); });
@@ -2487,6 +2522,7 @@ window.xpDone=(rec,blob,name)=>{
 };
 $('xp-watch').onclick=()=>{ if(last) openViewer({blob:last.blob,name:last.name}); };
 $('xp-lib').onclick=()=>{ closeMake(); go('his'); };
+$('xp-share').onclick=()=>{ if(last) share(last); };   // مشاركة الفيديو الجاهز دون إعادة إنشاء
 
 // مشغل الفيديو
 function dl(r){ const u=URL.createObjectURL(r.blob), a=document.createElement('a'); a.href=u; a.download=r.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),120000); }
@@ -2507,7 +2543,7 @@ window.openViewer=r=>{
 };
 window.vidDl=dl;
 $('vp-x').onclick=closeViewer; $('vp-dl').onclick=()=>vcur&&dl(vcur); $('vp-sh').onclick=()=>vcur&&share(vcur);
-addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(vp.classList.contains('on')) closeViewer(); else if(xp.classList.contains('on')) closeMake(); });
+addEventListener('keydown',e=>{ if(e.key!=='Escape') return; if(vp.classList.contains('on')) closeViewer(); else if(xp.classList.contains('on')&&!xp.classList.contains('busy')) closeMake(); });
 })();
 </script>
 </body>
